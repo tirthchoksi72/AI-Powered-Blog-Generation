@@ -1,103 +1,101 @@
-# BlogGenie
+# BlogGenie – AI-Powered Blog Generation
 
-AI-Powered Blog Generation Tool
+BlogGenie is a full-stack web app that writes complete blog posts with AI. You sign up, enter a title, pick a tone and length, and optionally add keywords. The backend asks a Groq-hosted LLM for a structured Markdown article and saves it to your history.
 
-## Project Structure
+## Features
+
+- **AI blog writing.** The prompt asks for an introduction, `##` sections and a conclusion, with your tone, approximate word count and keywords.
+- **Model fallback.** It tries `openai/gpt-oss-120b`, then `llama-3.3-70b-versatile`, then `llama-3.1-8b-instant` on Groq, until one succeeds.
+- **Accounts.** Register and log in with JWT-based auth. Input is validated with Zod.
+- **History.** Every generated post is stored in MongoDB. You can view, delete one, or clear all.
+- **Modern UI.** React, TypeScript, Tailwind, and shadcn/ui on Radix, with dashboard, history and about pages.
+
+## Tech stack
+
+| Layer | Tech |
+|---|---|
+| Frontend | React 18, Vite, TypeScript, Tailwind CSS, shadcn/ui (Radix), TanStack Query, Axios, React Router |
+| Backend | Node.js, Express, Mongoose, Groq SDK, jsonwebtoken, Zod, CORS |
+| Database | MongoDB (Atlas) |
+| Deployment | Vercel (frontend) |
+
+## Project structure
 
 ```
-bloggenie/
-├── backend/           # Node.js/Express backend
-├── Frontend/          # React/Vite frontend
-│   └── blog-genie-magic-write-main/
-└── README.md
+AI-Powered-Blog-Generation/
+├── backend/
+│   └── src/
+│       ├── config/        # Groq client, MongoDB connection
+│       ├── controllers/   # BlogGen.js, UserAuth.js
+│       ├── middlewares/   # JWT auth
+│       ├── models/        # User and Blog schemas
+│       └── routes/        # /user and /blog routes
+├── frontend/
+│   └── src/
+│       ├── components/    # auth, blog, layout, ui
+│       ├── pages/         # Home, Login, Signup, Dashboard, History, About
+│       └── lib/api.ts     # API client
+└── package.json           # scripts to run both apps
 ```
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
-- npm or yarn
-- MongoDB Atlas account
-- Groq API key
+- Node.js 18+
+- A MongoDB connection string (for example MongoDB Atlas)
+- A [Groq API key](https://console.groq.com/)
 
-### Installation
+### Install
 
-1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/bloggenie.git
-cd bloggenie
-```
-
-2. Install dependencies for all parts
-```bash
+git clone https://github.com/tirthchoksi72/AI-Powered-Blog-Generation.git
+cd AI-Powered-Blog-Generation
 npm run install:all
 ```
 
-3. Set up environment variables
-   - Create a `.env` file in the `backend` directory with:
-     ```
-     MONGODB_URI=your_mongodb_connection_string
-     GROQ_API_KEY=your_groq_api_key
-     JWT_KEY=your_jwt_secret_key_or_jwt_secret
-     ```
-   - Create a `.env` file in the `Frontend/blog-genie-magic-write-main` directory with:
-     ```
-     VITE_API_URL=http://localhost:3000
-     ```
+### Environment variables
 
-### Running the Application
+`backend/.env`:
 
-To run both backend and frontend concurrently:
-```bash
-npm run dev
+```env
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net
+GROQ_API_KEY=your_groq_api_key
+JWT_KEY=your_jwt_secret
+PORT=3000
 ```
 
-To run only the backend:
-```bash
-npm run backend
+`frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:3000
 ```
 
-To run only the frontend:
+### Run
+
 ```bash
-npm run frontend
+npm run dev        # backend and frontend together
+npm run backend    # backend only (nodemon)
+npm run frontend   # frontend only (Vite)
 ```
 
-## Deployment Instructions
+If your frontend runs on a URL that isn't already allowed, add it to the CORS origin list in `backend/src/app.js`.
 
-### Backend Deployment
+## API
 
-1. **Deploy to a cloud platform**
-   - [Render](https://render.com/)
-   - [Railway](https://railway.app/)
-   - [Heroku](https://www.heroku.com/)
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/user/register` | – | Create an account |
+| POST | `/user/login` | – | Log in and receive a JWT |
+| POST | `/blog/generateblog` | Bearer | Generate a blog. Body: `{ title, length?, tone?, keywords? }` |
+| GET | `/blog/history` | Bearer | List your saved blogs |
+| DELETE | `/blog/history/:id` | Bearer | Delete one blog |
+| DELETE | `/blog/history` | Bearer | Clear all history |
 
-2. **Set up environment variables**
-   - `MONGODB_URI`: Your MongoDB connection string
-   - `GROQ_API_KEY`: Your Groq API key
-   - `JWT_KEY` or `JWT_SECRET`: A secret key for JWT token generation
+## Author
 
-### Frontend Deployment
+Tirth Choksi
 
-1. **Update the API URL**
-   - Edit the `.env.production` file and set `VITE_API_URL` to your deployed backend URL.
+## License
 
-2. **Build the frontend**
-   ```bash
-   cd Frontend/blog-genie-magic-write-main
-   npm run build
-   ```
-
-3. **Deploy to a static hosting service**
-   - [Vercel](https://vercel.com/)
-   - [Netlify](https://www.netlify.com/)
-   - [GitHub Pages](https://pages.github.com/)
-
-## Technologies Used
-
-- **Backend**: Node.js, Express, MongoDB, Groq API
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS, Shadcn UI 
-<!-- GitAds-Verify: OJTSTRCS92VPVDPUJFPAMFHBZD8R8ICH -->
-## GitAds Sponsored
-[![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=tirthchoksi22/ai-powered-blog-generation@github)](https://gitads.dev/v1/ad-track?source=tirthchoksi22/ai-powered-blog-generation@github)
-
+ISC
