@@ -1,5 +1,8 @@
 # BlogGenie – AI-Powered Blog Generation
 
+> 📦 **Migrated from [@Tirthchoksi22](https://github.com/Tirthchoksi22/AI-Powered-Blog-Generation)**: this is my own project, moved here from my original GitHub account. I lost access to that account after losing its security credentials (2FA/recovery), so I've moved all my repositories to this new account, [@tirthchoksi72](https://github.com/tirthchoksi72). The full commit history is preserved, and you can compare it with the original repo.
+
+
 BlogGenie is a full-stack web app that writes complete blog posts with AI. You sign up, enter a title, pick a tone and length, and optionally add keywords. The backend asks a Groq-hosted LLM for a structured Markdown article and saves it to your history.
 
 ## Features
